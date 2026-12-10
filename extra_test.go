@@ -1,6 +1,7 @@
 package telescope_test
 
 import (
+	"strconv"
 	"testing"
 
 	laravel "go.laravel.com"
@@ -17,6 +18,18 @@ type Member struct {
 	ID    int64  `json:"id"`
 	Name  string `json:"name"`
 	Email string `json:"email"`
+}
+
+func (m Member) AuthIdentifier() string {
+	return strconv.FormatInt(m.ID, 10)
+}
+
+func (m Member) AuthPassword() string {
+	return ""
+}
+
+func (m Member) AuthRememberToken() string {
+	return ""
 }
 
 func TestUserShowsWhoMadeTheRequest(t *testing.T) {
