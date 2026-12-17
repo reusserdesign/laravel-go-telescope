@@ -3,7 +3,7 @@ module github.com/reusserdesign/laravel-go-telescope
 go 1.27
 
 require (
-	go.laravel.com v0.3.0
+	go.laravel.com v0.4.0
 	go.opentelemetry.io/otel/trace v1.47.0
 )
 
